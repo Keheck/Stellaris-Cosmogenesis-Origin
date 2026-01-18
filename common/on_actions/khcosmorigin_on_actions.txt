@@ -1,0 +1,11 @@
+on_game_start = {
+	events = {
+		khcosmorigin.1
+	}
+}
+
+on_game_start_country = {
+	events = {
+		khcosmorigin.2
+	}
+}

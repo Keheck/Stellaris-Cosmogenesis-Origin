@@ -1,0 +1,60 @@
+namespace=khcosmorigin
+
+# Announce the presence of the mod
+event = {
+	id = khcosmorigin.1
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		set_global_flag = khcosmorigin_installed
+	}
+}
+
+# Setup Cosmogenesis Origin: Unlock techs and replace pathetic corvettes
+country_event = {
+	id = khcosmorigin.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_origin = khcosmorigin_cosmogenesis_origin
+	}
+
+	immediate = {
+		give_technology = {
+			tech = tech_cosmogenesis_escort
+			message = no
+		}
+
+		every_owned_fleet = {
+			limit = {
+				is_ship_class = shipclass_military
+			}
+			
+			leader = {
+				save_event_target_as = khcosmorigin_setup_fleet_leader
+			}
+			
+			delete_fleet = {
+				kill_leader = no
+				target = this
+			}
+		}
+
+		create_fleet = {
+			effect = {
+				set_owner = prev
+				
+				set_location = {
+					target = owner.capital_scope.solar_system.starbase
+				}
+				
+				create_ship = {
+					random_existing_design = cosmo_crisis_destroyer
+				}
+
+				assign_leader = event_target:khcosmorigin_setup_fleet_leader
+			}
+		}
+	}
+}
