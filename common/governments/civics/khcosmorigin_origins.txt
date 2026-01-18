@@ -1,0 +1,39 @@
+khcosmorigin_cosmogenesis_origin = {
+	is_origin = yes
+	playable = {
+		has_machine_age_dlc = yes
+	}
+
+	possible = {
+		ethics = {
+			NOR = {
+				text = civic_tooltip_not_egalitarian
+				value = ethic_egalitarian
+				value = ethic_fanatic_egalitarian
+			}
+			NOR = {
+				text = civic_tooltip_not_pacifist
+				value = ethic_pacifist
+				value = ethic_fanatic_pacifist
+			}
+			OR = {
+				text = civic_tooltip_materialist
+				value = ethic_materialist
+				value = ethic_fanatic_materialist
+			}
+		}
+	}
+
+	description = "khcosmorigin_cosmogenesis_origin_effects"
+	negative_description = "khcosmorigin_cosmogenesis_origin_effects_neg"
+
+	random_weight = {
+		base = 5
+	}
+
+	flags = {
+		custom_start_screen
+	}
+
+	advanced_start = yes
+}

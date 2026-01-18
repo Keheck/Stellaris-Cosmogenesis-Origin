@@ -1,0 +1,9 @@
+part = {
+	location = 0
+	localization = khcosmorigin_start_screen
+
+	trigger = {
+		has_origin = khcosmorigin_cosmogenesis_origin
+		has_country_flag = custom_start_screen
+	}
+}
